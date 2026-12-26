@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="charter">
+  <title>أكاديمية نسق — الفهرس الأكاديمي الشامل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter warm cream & bright leaf) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Semantic */
+      --positive: #2d5a4a;
+      --positive-bg: #e4efe9;
+      --warning: #8a6a35;
+      --warning-bg: #f6ecd9;
+      --focus: #14213d;
+      --shadow-modal: rgba(20, 33, 61, 0.28);
+      --backdrop: rgba(20, 33, 61, 0.56);
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Arabic academic pair + monospace) */
+      --font-headline: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', Georgia, serif;
+      --font-body: 'Cairo', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-label: 'Cairo', 'IBM Plex Mono', 'Segoe UI', Tahoma, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Cairo', monospace;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Shape (Charter 2px squared corners) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-heavy: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+
+      /* Print tokens */
+      --print-bg: #ffffff;
+      --print-ink: #000000;
+      --print-border: #cccccc;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #10172a;
+      --surface-container-low: #1a2338;
+      --surface-container: #222c44;
+      --surface-container-high: #2b3754;
+
+      --on-surface: #ece6d8;
+      --on-surface-variant: #b3bac8;
+
+      --outline: #c9ad7a;
+      --outline-variant: #34415e;
+
+      --primary: #c2cbe0;
+      --on-primary: #14213d;
+      --primary-container: #283655;
+      --on-primary-container: #ece6d8;
+      --secondary: #8fb3a3;
+      --tertiary: #c9ad7a;
+      --error: #e07a7a;
+      --on-error: #10172a;
+
+      --positive: #8fb3a3;
+      --positive-bg: #1b322e;
+      --warning: #c9ad7a;
+      --warning-bg: #2e291d;
+      --focus: #c9ad7a;
+      --shadow-modal: rgba(0, 0, 0, 0.55);
+      --backdrop: rgba(8, 12, 24, 0.78);
+
+      --data-1: #c2cbe0;
+      --data-2: #c9ad7a;
+      --data-3: #8fb3a3;
+      --data-4: #8ca8cc;
+      --data-context: #3b4764;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter Treatment 1 & 2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-heavy);
+      padding: var(--space-lg) var(--space-lg) var(--space-lg);
+    }
+
+    [data-theme="dark"] .title-band {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .title-band-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .brand-block {
+      min-width: 0;
+      flex: 1 1 420px;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    [data-theme="dark"] .kicker {
+      color: var(--outline);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-primary);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      padding-bottom: var(--space-sm);
+    }
+
+    [data-theme="dark"] .title-band h1 {
+      color: var(--on-surface);
+    }
+
+    .title-band .lede {
+      margin: var(--space-sm) 0 0;
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      font-size: var(--body-size);
+      max-width: 70ch;
+    }
+
+    [data-theme="dark"] .title-band .lede {
+      color: var(--on-surface-variant);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--primary-container);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-primary));
+    }
+
+    .btn-header {
+      border-color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      color: var(--on-primary);
+      background: color-mix(in srgb, var(--on-primary) 8%, transparent);
+    }
+
+    .btn-header:hover {
+      background: color-mix(in srgb, var(--on-primary) 18%, transparent);
+    }
+
+    [data-theme="dark"] .btn-header {
+      border-color: var(--outline);
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    [data-theme="dark"] .btn-header:hover {
+      background: var(--primary-container);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .btn-danger-outline {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .btn-danger-outline:hover {
+      background: color-mix(in srgb, var(--error) 12%, transparent);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .page-shell * {
+      min-width: 0;
+    }
+
+    /* KPI Statement Row (Charter Treatment 3 & 4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-left: var(--hairline);
+      border-right: var(--hairline);
+      border-bottom: var(--hairline);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-delta {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .figure-delta.is-positive {
+      color: var(--secondary);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Audit / Index Alerts Panel (Collapsible) */
+    .audit-section {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+    }
+
+    .audit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--hairline);
+      flex-wrap: wrap;
+    }
+
+    .audit-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .audit-title-wrap h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .stamp-tag.is-warning {
+      background: var(--warning-bg);
+    }
+
+    .stamp-tag.is-positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--positive-bg);
+    }
+
+    .audit-body {
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .audit-body.is-collapsed {
+      display: none;
+    }
+
+    .audit-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-right: 3px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .audit-card h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .audit-card p, .audit-card ul {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .audit-card ul {
+      padding-right: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* Progress Breakdown Bar */
+    .progress-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .progress-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .progress-panel-head h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+
+    .subject-progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .subj-prog-btn {
+      text-align: right;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .subj-prog-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .subj-prog-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .subj-prog-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .subj-prog-meta {
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Main Workspace Grid: Sidebar Tree + Content Area */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Hierarchical Classification Tree */
+    .tree-sidebar {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .tree-sidebar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .tree-sidebar-head h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+
+    .tree-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .tree-btn {
+      width: 100%;
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tree-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .tree-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .tree-btn.is-active .tree-count {
+      color: var(--on-primary);
+      background: color-mix(in srgb, var(--on-primary) 18%, transparent);
+    }
+
+    .tree-count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .tree-children {
+      list-style: none;
+      margin: var(--space-xs) 0 0;
+      padding: 0 var(--space-md) 0 0;
+      border-right: 1px solid var(--outline-variant);
+      display: grid;
+      gap: 2px;
+    }
+
+    .tree-sub-btn {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      min-height: 34px;
+    }
+
+    .tree-leaf-btn {
+      font-size: 0.79rem;
+      font-weight: 400;
+      min-height: 32px;
+      color: var(--on-surface-variant);
+    }
+
+    /* Main Content Column */
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Filter & Search Toolbar */
+    .toolbar-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(120px, 1fr)) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .input-control, .select-control {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      width: 100%;
+    }
+
+    .select-control {
+      padding-left: var(--space-lg);
+    }
+
+    .input-control:focus, .select-control:focus {
+      border-color: var(--primary);
+    }
+
+    /* Tabs & Secondary Controls Row */
+    .view-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--brass-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .view-meta-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .results-badge {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Column Toggle Bar */
+    .column-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+    }
+
+    .column-toggles-label {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-left: var(--space-xs);
+    }
+
+    .col-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      min-height: 34px;
+    }
+
+    /* Academic Table */
+    .table-wrapper {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+    }
+
+    table.academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.875rem;
+    }
+
+    .academic-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .sort-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-weight: 700;
+      font-size: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .academic-table tbody tr {
+      border-bottom: var(--hairline);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .academic-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    .academic-table tbody tr.is-watched {
+      background: color-mix(in srgb, var(--positive-bg) 45%, var(--surface-container-low));
+    }
+
+    .academic-table td {
+      padding: var(--space-sm);
+      vertical-align: middle;
+    }
+
+    .cell-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cell-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      direction: ltr;
+      unicode-bidi: isolate;
+      max-width: 230px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--tertiary);
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .watch-toggle {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .dup-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border: 1px solid var(--outline);
+      background: var(--warning-bg);
+      color: var(--tertiary);
+      border-radius: var(--rounded);
+      margin-right: 4px;
+    }
+
+    /* Grouped Cards View */
+    .groups-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .subject-group {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .subject-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .subject-group-head h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+    }
+
+    .lesson-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(265px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .lesson-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .lesson-card.is-watched {
+      border-right: 3px solid var(--secondary);
+      background: color-mix(in srgb, var(--positive-bg) 35%, var(--background));
+    }
+
+    .lesson-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    .lesson-num-badge {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--primary);
+    }
+
+    .lesson-card-meta {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: 4px;
+    }
+
+    .lesson-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+
+    /* Lecturers Directory View */
+    .lecturers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .lecturer-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .lecturer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .lecturer-head h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+    }
+
+    .lecturer-subjects {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.85rem;
+    }
+
+    .lecturer-subjects li {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--outline-variant);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+    }
+
+    /* Modal Player & Preview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 100;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-dialog {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-heavy);
+      border-radius: var(--rounded);
+      box-shadow: 0 18px 48px var(--shadow-modal);
+      width: min(860px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+    }
+
+    .player-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--primary);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .player-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .modal-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+    }
+
+    .modal-meta-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .modal-url-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+
+    .modal-url-input {
+      flex: 1 1 240px;
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+
+    /* Inline Toast Feedback */
+    .inline-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .page-footer {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      border-top: var(--hairline);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .audit-body {
+        grid-template-columns: 1fr;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .filter-row {
+        grid-template-columns: 1fr;
+      }
+      .title-band {
+        padding: var(--space-md);
+      }
+      aside.tree-sidebar {
+        display: block;
+      }
+    }
+
+    /* Print Support */
+    @media print {
+      body {
+        background: var(--print-bg);
+        color: var(--print-ink);
+      }
+      .header-actions,
+      .tree-sidebar,
+      .toolbar-card,
+      .column-toggles,
+      .view-bar,
+      .row-actions,
+      .btn,
+      .modal-backdrop {
+        display: none !important;
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .title-band {
+        background: var(--print-bg);
+        color: var(--print-ink);
+        border-bottom: 2px solid var(--print-ink);
+      }
+      .title-band h1, .title-band .lede, .kicker {
+        color: var(--print-ink);
+      }
+      .academic-table th, .academic-table td {
+        border: 1px solid var(--print-border);
+        padding: 4px 6px;
+        font-size: 11px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="brand-block">
+        <p class="kicker">الفهرس الأكاديمي الموثق · السجل الكامل (214 محاضرة)</p>
+        <h1>أكاديمية نسق — بوابة المقررات والمحاضرات</h1>
+        <p class="lede">
+          فهرس تحليلي وتفاعلي شامل لجميع محاضرات المرحلتين الثانية والثالثة عبر الترمين الأول والثاني، مع تتبع الإنجاز الشخصي، شجرة التصنيف الهرمية، وتدقيق جودة البيانات.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-header" id="btn-theme" onclick="toggleTheme()">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="theme-label">الوضع الليلي</span>
+        </button>
+        <button type="button" class="btn btn-header" onclick="exportFilteredCSV()">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          تصدير CSV
+        </button>
+        <button type="button" class="btn btn-header" onclick="exportFilteredJSON()">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          تصدير JSON
+        </button>
+        <button type="button" class="btn btn-header" onclick="window.print()">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          طباعة
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- KPI Row -->
+    <section class="kpi-grid" aria-label="ملخص الإحصاءات">
+      <div class="figure-card">
+        <span class="figure-label">إجمالي السجلات الموثقة</span>
+        <span class="figure-value mono-num" id="kpi-total">214</span>
+        <span class="figure-delta" id="kpi-filtered-note">المعروض حاليًا: 214 محاضرة</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">نسبة الإنجاز الكلية (تمت المشاهدة)</span>
+        <span class="figure-value mono-num" id="kpi-progress-pct">0%</span>
+        <span class="figure-delta is-positive" id="kpi-progress-count">0 من 214 محاضرة</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpi-progress-bar" style="width: 0%;"></div>
+        </div>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">توزيع المراحل والترمات</span>
+        <span class="figure-value mono-num">117 / 97</span>
+        <span class="figure-delta">الثانية (80 + 37) · الثالثة (63 + 34)</span>
+      </div>
+      <div class="figure-card">
+        <span class="figure-label">المواد الدراسية والمحاضرون</span>
+        <span class="figure-value mono-num" id="kpi-subjects-lecturers">12 / 8</span>
+        <span class="figure-delta" id="kpi-stage-progress-note">متابعة الثانية: 0% · الثالثة: 0%</span>
+      </div>
+    </section>
+
+    <!-- Collapsible Data Audit Panel -->
+    <section class="audit-section" aria-label="تنبيهات الفهرس وتدقيق البيانات">
+      <div class="audit-header">
+        <div class="audit-title-wrap">
+          <span class="stamp-tag is-warning">تدقيق الجودة</span>
+          <h2>تنبيهات الفهرس وملاحظات المصدر الأصلية</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-toggle-audit" aria-expanded="true" onclick="toggleAuditPanel()">
+          إخفاء التنبيهات
+        </button>
+      </div>
+      <div class="audit-body" id="audit-body">
+        <article class="audit-card">
+          <h3>1. فجوات التسلسل الرقمي</h3>
+          <p>
+            يمتد الترقيم التسلسلي من <span class="mono-num">1</span> إلى <span class="mono-num">217</span> مع وجود ثلاث فجوات في السجل الأصلي:
+          </p>
+          <ul>
+            <li>الأرقام المفقودة: <strong class="mono-num">98</strong>، <strong class="mono-num">106</strong>، <strong class="mono-num">114</strong>.</li>
+            <li>السبب البنيوي: تقابل مواضع الدروس <span class="mono-num">13، 14، 15</span> من مادة «عقيدة» في الترم الثاني للمرحلة الثانية، ليصبح الصافي الفعلي <strong class="mono-num">214</strong> محاضرة.</li>
+          </ul>
+        </article>
+        <article class="audit-card">
+          <h3>2. الروابط المكررة في المصدر</h3>
+          <p>تتطابق روابط يوتيوب في ثلاثة أزواج من السجلات (مُحافظ عليها كما وردت):</p>
+          <ul>
+            <li>مسلسل <strong class="mono-num">54</strong> (مصطلح الحديث 7) و<strong class="mono-num">56</strong> (تذوق لغوى 7) — <span class="mono-num">C7WCAqqRTPc</span></li>
+            <li>مسلسل <strong class="mono-num">93</strong> (علوم القرآن 12) و<strong class="mono-num">96</strong> (تذوق لغوى 12) — <span class="mono-num">KJNS0hm5Mvw</span></li>
+            <li>مسلسل <strong class="mono-num">112</strong> (تذوق لغوى 14) و<strong class="mono-num">115</strong> (أحكام 15) — <span class="mono-num">E0A5_bfwwOM</span></li>
+          </ul>
+          <div>
+            <button type="button" class="btn btn-sm" onclick="filterDuplicateRows()">تصفية السجلات الستة المكررة</button>
+          </div>
+        </article>
+        <article class="audit-card">
+          <h3>3. الفروق الإحصائية لعدد الدروس (الترم 2)</h3>
+          <ul>
+            <li><strong>المرحلة الثانية — الترم 2:</strong> تضم 7 مواد 5 دروس (<span class="mono-num">11–15</span>)، بينما تضم مادة <strong>عقيدة</strong> درسين فقط (<span class="mono-num">11–12</span>).</li>
+            <li><strong>المرحلة الثالثة — الترم 2:</strong> تضم 7 مواد 4 دروس (<span class="mono-num">8–11</span>)، بينما تضم مادتا <strong>سلوك وأخلاق</strong> و<strong>لغة وأدب</strong> 3 دروس فقط (<span class="mono-num">8–10</span>).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Subject & Stage Progress Tracker -->
+    <section class="progress-panel" aria-label="متابعة الإنجاز حسب المرحلة والمادة">
+      <div class="progress-panel-head">
+        <div>
+          <h2>عدّاد الإنجاز لكل مرحلة ومادة</h2>
+          <span class="inline-status" id="global-status-msg" role="status" aria-live="polite"></span>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-sm" onclick="markVisibleWatched(true)">تحديد المعروض كمُشاهد</button>
+          <button type="button" class="btn btn-sm btn-danger-outline" id="btn-reset-progress" onclick="resetProgressInline(this)">إعادة تعيين سجل المشاهدة</button>
+        </div>
+      </div>
+      <div class="subject-progress-grid" id="subject-progress-grid"></div>
+    </section>
+
+    <!-- Main Workspace: Tree + Content -->
+    <div class="workspace-grid">
+      <!-- Hierarchical Classification Tree -->
+      <aside class="tree-sidebar" aria-label="شجرة التصنيف الهرمية">
+        <div class="tree-sidebar-head">
+          <h2>التصنيف الهرمي</h2>
+          <button type="button" class="btn btn-sm" onclick="resetAllFilters()">الكل</button>
+        </div>
+        <nav id="hierarchy-tree" aria-label="التنقل الهرمي للمراحل والترمات والمواد"></nav>
+      </aside>
+
+      <!-- Main Column -->
+      <section class="main-column" aria-label="مستكشف المحاضرات">
+        <!-- Search & Dropdown Filters -->
+        <div class="toolbar-card">
+          <div class="filter-row">
+            <div class="field-group">
+              <label for="search-input">بحث فوري (المسلسل، المادة، المحاضر، رقم الدرس، الرابط)</label>
+              <input type="search" id="search-input" class="input-control" placeholder="مثال: النقيب، عقيدة، 105، l0kg7q8EAq4…" oninput="onFilterInputChange()">
+            </div>
+            <div class="field-group">
+              <label for="filter-stage">المرحلة</label>
+              <select id="filter-stage" class="select-control" onchange="onStageSelectChange()">
+                <option value="">جميع المراحل</option>
+                <option value="الثانية">الثانية</option>
+                <option value="الثالثة">الثالثة</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="filter-term">الترم</label>
+              <select id="filter-term" class="select-control" onchange="onFilterInputChange()">
+                <option value="">كلا الترمين</option>
+                <option value="1">الترم 1</option>
+                <option value="2">الترم 2</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="filter-subject">المادة</label>
+              <select id="filter-subject" class="select-control" onchange="onFilterInputChange()">
+                <option value="">جميع المواد</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="filter-lecturer">المحاضر</label>
+              <select id="filter-lecturer" class="select-control" onchange="onFilterInputChange()">
+                <option value="">جميع المحاضرين</option>
+              </select>
+            </div>
+            <button type="button" class="btn" onclick="resetAllFilters()">مسح الفلاتر</button>
+          </div>
+
+          <div class="row-actions" style="flex-wrap: wrap;">
+            <div class="field-group" style="min-width: 170px;">
+              <label for="filter-watch">حالة المشاهدة</label>
+              <select id="filter-watch" class="select-control" onchange="onFilterInputChange()">
+                <option value="all">جميع المحاضرات</option>
+                <option value="watched">تمت المشاهدة فقط</option>
+                <option value="unwatched">لم تُشاهد بعد</option>
+              </select>
+            </div>
+            <div class="field-group" style="min-width: 190px;">
+              <label for="filter-audit">تدقيق الروابط</label>
+              <select id="filter-audit" class="select-control" onchange="onFilterInputChange()">
+                <option value="all">كل السجلات (214)</option>
+                <option value="duplicates">الروابط المكررة فقط (6)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs & View Mode Bar -->
+        <div class="view-bar">
+          <div class="tab-group" role="tablist" aria-label="أنماط العرض">
+            <button type="button" role="tab" class="tab-btn" id="tab-table" aria-selected="true" onclick="setViewMode('table')">
+              الجدول الأكاديمي الكامل
+            </button>
+            <button type="button" role="tab" class="tab-btn" id="tab-cards" aria-selected="false" onclick="setViewMode('cards')">
+              البطاقات المصنفة
+            </button>
+            <button type="button" role="tab" class="tab-btn" id="tab-lecturers" aria-selected="false" onclick="setViewMode('lecturers')">
+              فهرس المحاضرين
+            </button>
+          </div>
+          <div class="view-meta-controls">
+            <span class="results-badge" id="results-count-label">عرض 214 من أصل 214 محاضرة</span>
+          </div>
+        </div>
+
+        <!-- Secondary Column Visibility Toggles (for Table Mode) -->
+        <div class="column-toggles" id="column-toggles-bar">
+          <span class="column-toggles-label">الأعمدة الظاهرة (السبعة الأصلية):</span>
+          <label class="col-check-label"><input type="checkbox" data-col="col-serial" checked onchange="toggleColumn('col-serial', this.checked)"> المسلسل</label>
+          <label class="col-check-label"><input type="checkbox" data-col="col-stage" checked onchange="toggleColumn('col-stage', this.checked)"> المرحلة</label>
+          <label class="col-check-label"><input type="checkbox" data-col="col-subject" checked onchange="toggleColumn('col-subject', this.checked)"> المادة</label>
+          <label class="col-check-label"><input type="checkbox" data-col="col-lesson" checked onchange="toggleColumn('col-lesson', this.checked)"> رقم الدرس</label>
+          <label class="col-check-label"><input type="checkbox" data-col="col-link" checked onchange="toggleColumn('col-link', this.checked)"> الرابط</label>
+          <label class="col-check-label"><input type="checkbox" data-col="col-term" checked onchange="toggleColumn('col-term', this.checked)"> الترم</label>
+          <label class="col-check-label"><input type="checkbox" data-col="col-lecturer" checked onchange="toggleColumn('col-lecturer', this.checked)"> المحاضر</label>
+        </div>
+
+        <!-- Dynamic Render Target -->
+        <div id="view-container"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <span>المصدر: سجل «أكاديمية نسق» الكامل — 214 محاضرة مفهرسة دون حذف أو تعديل على البيانات الأصلية.</span>
+    <span>يُحفظ تقدم المشاهدة وإعدادات العرض تلقائيًا داخل بيئة التطبيق.</span>
+  </footer>
+
+  <!-- Lecture Preview & Player Modal -->
+  <div class="modal-backdrop" id="lecture-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="stamp-tag" id="modal-serial-tag">مسلسل #1</span>
+          <h2 id="modal-title">معاينة المحاضرة</h2>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeLectureModal()">إغلاق</button>
+      </div>
+
+      <div class="player-frame-wrap">
+        <iframe id="yt-player-frame" title="مشغل يوتيوب للمحاضرة" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+
+      <div class="modal-meta-grid" id="modal-meta-grid"></div>
+
+      <div id="modal-dup-notice" class="stamp-tag is-warning" hidden></div>
+
+      <div class="modal-url-box">
+        <label for="modal-url-input" style="font-size: 0.8rem; font-weight: 700;">الرابط الأصلي:</label>
+        <input type="text" id="modal-url-input" class="modal-url-input" readonly onclick="this.select()">
+        <button type="button" class="btn btn-primary btn-sm" onclick="copyModalUrl()">نسخ الرابط</button>
+        <span class="inline-status" id="modal-copy-status"></span>
+      </div>
+      <p style="margin: 0; font-size: 0.8rem; color: var(--on-surface-variant);">
+        ملاحظة: في حال قيّد المتصفح أو بيئة العرض تشغيل الفيديو المضمّن أو فتح النوافذ المنبثقة، انسخ الرابط الأصلي أعلاه والصقه في شريط المتصفح لفتح المحاضرة مباشرة على يوتيوب.
+      </p>
+
+      <div class="modal-footer">
+        <div class="row-actions">
+          <button type="button" class="btn btn-sm" id="modal-prev-btn" onclick="stepModalLecture(-1)">السابقة</button>
+          <button type="button" class="btn btn-sm" id="modal-next-btn" onclick="stepModalLecture(1)">التالية</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="modal-watch-btn" onclick="toggleModalWatched()">تحديد كمُشاهد</button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Complete 214-record dataset preserved verbatim from أكاديمية_نسق_كامل.csv
+    const LECTURES = [
+      { serial: 1, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 1, link: `https://youtu.be/l0kg7q8EAq4?si=kh_uuY7X1cmR6_g0`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 2, stage: `الثانية`, subject: `عقيدة`, lesson: 1, link: `https://youtu.be/bw2h5mXhvLk?si=ET0xIc1hjCwKFAKE`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 3, stage: `الثانية`, subject: `أحكام`, lesson: 1, link: `https://youtu.be/lumjvl6nKaI?si=MtH3io7fjOYQiNHD`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 4, stage: `الثانية`, subject: `أصول الفقه`, lesson: 1, link: `https://youtu.be/r09lzHh8_pQ?si=hXhRjd_ciMriyAoX`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 5, stage: `الثانية`, subject: `علوم القرآن`, lesson: 1, link: `https://youtu.be/_9xpOgZNXk4?si=70fmcAFOIrOBfadd`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 6, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 1, link: `https://youtu.be/wtcTqOk2kGk?si=LSKxwCBtvGv3Cakn`, term: 1, lecturer: `أ / محمد بدوى` },
+      { serial: 7, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 1, link: `https://youtu.be/3mQ7yTdZUqc?si=TJNToB-LOD63n_cv`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 8, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 1, link: `https://youtu.be/l1S73sLCjv8?si=chYf_ASGXdmnMIqe`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 9, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 2, link: `https://youtu.be/LXSIgmJhB3U?si=H00cO-Fm_QfcD0EJ`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 10, stage: `الثانية`, subject: `عقيدة`, lesson: 2, link: `https://youtu.be/_YC128QRsII?si=KMuT1WwHLY83EOsP`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 11, stage: `الثانية`, subject: `أحكام`, lesson: 2, link: `https://youtu.be/ifRyUBdH6_o?si=7dFB6NmtIpNcuRxA`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 12, stage: `الثانية`, subject: `أصول الفقه`, lesson: 2, link: `https://youtu.be/PnABlByCAOU?si=H1Gddsyk86L5U5Q2`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 13, stage: `الثانية`, subject: `علوم القرآن`, lesson: 2, link: `https://youtu.be/zH-JitpPdZ0?si=owTPnQ8bd9IYa6vQ`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 14, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 2, link: `https://youtu.be/O0VPFaZ-wyw?si=g_V8ylTaS0XuTPFG`, term: 1, lecturer: `أ / محمد بدوى` },
+      { serial: 15, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 2, link: `https://youtu.be/qmf4N9WZvYg?si=bu3p68z6HA4xYlnq`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 16, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 2, link: `https://youtu.be/7z20Xp8pw_M?si=T8N-kaQtKLWLZLYS`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 17, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 3, link: `https://youtu.be/TmKrq8vD-EI?si=QFk1xGqxd1_tRY9a`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 18, stage: `الثانية`, subject: `عقيدة`, lesson: 3, link: `https://youtu.be/wcnmfniKl88?si=ivxcgJcab8FE5ep7`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 19, stage: `الثانية`, subject: `أحكام`, lesson: 3, link: `https://youtu.be/t6_lMnICGSw?si=Lpow4OsOxql7AMIW`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 20, stage: `الثانية`, subject: `أصول الفقه`, lesson: 3, link: `https://youtu.be/7NHK9cseCeU?si=DVxoB6jeYBeddHIq`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 21, stage: `الثانية`, subject: `علوم القرآن`, lesson: 3, link: `https://youtu.be/taE9K35pCVI?si=nYxvkl5FksMAkOZy`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 22, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 3, link: `https://youtu.be/tK7gLEmLfWA?si=mRh-k3HRbAfhfru1`, term: 1, lecturer: `أ / محمد بدوى` },
+      { serial: 23, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 3, link: `https://youtu.be/NCUorB87VNc?si=VoolVy5fe8IJkFcz`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 24, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 3, link: `https://youtu.be/c8cxNCpmdts?si=yP6FcBJZk1qgORtk`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 25, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 4, link: `https://youtu.be/BnjBKRrCYsI?si=pFW_O85KSGHR1Ni2`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 26, stage: `الثانية`, subject: `عقيدة`, lesson: 4, link: `https://youtu.be/fIEjD705snA?si=jLqbmWAyjWlK6Ust`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 27, stage: `الثانية`, subject: `أحكام`, lesson: 4, link: `https://youtu.be/KPnS7J2Kbm8?si=Hi6Y50-VO-DnmNLy`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 28, stage: `الثانية`, subject: `أصول الفقه`, lesson: 4, link: `https://youtu.be/Fd_BpLVjG8M?si=PmInSu-epD0v4fsu`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 29, stage: `الثانية`, subject: `علوم القرآن`, lesson: 4, link: `https://youtu.be/zUZiXApPvMk?si=66-bQDMEmoRmD2TH`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 30, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 4, link: `https://youtu.be/NXnpBQx0jEw?si=HJMOlGKEDjmzLISJ`, term: 1, lecturer: `أ / محمد بدوى` },
+      { serial: 31, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 4, link: `https://youtu.be/80gUE3DNsHE?si=oHrmaqC2z_wwSIqv`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 32, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 4, link: `https://youtu.be/ukjq3KhCqeY?si=xKzRqGmbPkaPs2Qk`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 33, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 5, link: `https://youtu.be/drLWw9-X4Lg?si=eINXqZJvtGvqrwXP`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 34, stage: `الثانية`, subject: `عقيدة`, lesson: 5, link: `https://youtu.be/pYCyjF-l0Fs?si=tuT3Rzk1zn3tH1xo`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 35, stage: `الثانية`, subject: `أحكام`, lesson: 5, link: `https://youtu.be/gLiEIQp0JbU?si=LnS35dz4MKJyLe5J`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 36, stage: `الثانية`, subject: `أصول الفقه`, lesson: 5, link: `https://youtu.be/Ku89NiBbj6M?si=f_1jNxNcf53OkC1U`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 37, stage: `الثانية`, subject: `علوم القرآن`, lesson: 5, link: `https://youtu.be/umFIvVcDo64?si=cON3UB3nIC80J86Q`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 38, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 5, link: `https://youtu.be/w25BlRYN-cY?si=ikgjUkfnjBjwIAQG`, term: 1, lecturer: `أ / محمد بدوى` },
+      { serial: 39, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 5, link: `https://youtu.be/vqmtKWcaqlI?si=_TJ-jsPrk1OtYE_g`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 40, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 5, link: `https://youtu.be/Gi0eb0_1G6Y?si=ukNTWH2FkTIcZe9p`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 41, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 6, link: `https://youtu.be/dNLwoo-eUIk?si=bfGJFJzu-zgZrY3T`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 42, stage: `الثانية`, subject: `عقيدة`, lesson: 6, link: `https://youtu.be/SXkbS7T10-w?si=R-7HqVXAtLDybIHI`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 43, stage: `الثانية`, subject: `أحكام`, lesson: 6, link: `https://youtu.be/raWxU4c03KA?si=dY3Af1rNTGm1CMEK`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 44, stage: `الثانية`, subject: `أصول الفقه`, lesson: 6, link: `https://youtu.be/j6z0F9i-DPM?si=9p6Lrrv15hx6najU`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 45, stage: `الثانية`, subject: `علوم القرآن`, lesson: 6, link: `https://youtu.be/-UyzLmDqeRg?si=uaMvY--74QtwSU3q`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 46, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 6, link: `https://youtu.be/bBCualkW9eI?si=2hm6Pr2p7DFUkThI`, term: 1, lecturer: `أ / محمد بدوى` },
+      { serial: 47, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 6, link: `https://youtu.be/tguAKH2nScU?si=GmOs8DIuVLYouyfs`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 48, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 6, link: `https://youtu.be/miumJSeWcBA?si=wRDvl9UOjYWq3CD2`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 49, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 7, link: `https://youtu.be/YLJonqm8OUk?si=B1Jr6X_Z-Sw-jQ7q`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 50, stage: `الثانية`, subject: `عقيدة`, lesson: 7, link: `https://youtu.be/rr57om4kHbs?si=2DU_0_QyFTeTwZ0g`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 51, stage: `الثانية`, subject: `أحكام`, lesson: 7, link: `https://youtu.be/hz4gSfXQPdk?si=jPn8s-zadCNLIWOv`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 52, stage: `الثانية`, subject: `أصول الفقه`, lesson: 7, link: `https://youtu.be/IyrKc4-7bNM?si=Sp0qDTS9dhcQG3r-`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 53, stage: `الثانية`, subject: `علوم القرآن`, lesson: 7, link: `https://youtu.be/MLnu9LC-xoI?si=o0ZrauVClyMsyCaN`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 54, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 7, link: `https://youtu.be/C7WCAqqRTPc?si=dvkt-jF9yYp1WNhB`, term: 1, lecturer: `أ / محمد بدوى` },
+      { serial: 55, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 7, link: `https://youtu.be/j1WLJZU8ovM?si=-LpweEVxEgRk3eR8`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 56, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 7, link: `https://youtu.be/C7WCAqqRTPc?si=dvkt-jF9yYp1WNhB`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 57, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 8, link: `https://youtu.be/rAn-hJulRa4?si=KCYEmJo3Nnnfi7G_`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 58, stage: `الثانية`, subject: `عقيدة`, lesson: 8, link: `https://youtu.be/-g72EFlHYUM?si=2lgoPJvwpLEVSVes`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 59, stage: `الثانية`, subject: `أحكام`, lesson: 8, link: `https://youtu.be/S7Rj-AxxuTo?si=sJwl1uxo-ZqZXVwi`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 60, stage: `الثانية`, subject: `أصول الفقه`, lesson: 8, link: `https://youtu.be/_VMkVfRaxzI?si=JryXXftFrWundn4F`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 61, stage: `الثانية`, subject: `علوم القرآن`, lesson: 8, link: `https://youtu.be/T6RHPwPGnnQ?si=hYWoeciXYZcfnMTs`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 62, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 8, link: `https://youtu.be/fxPXgFE3fFU?si=gYBIbYjcbUQDfJR_`, term: 1, lecturer: `أ / محمد بدوى` },
+      { serial: 63, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 8, link: `https://youtu.be/m-t4ZiDWCCc?si=s10rgV1fhq299Ida`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 64, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 8, link: `https://youtu.be/2PiOZkG3hNQ?si=FjhCjNzbhPftEfNB`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 65, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 9, link: `https://youtu.be/OnuRgZEApyM?si=LceR2GxBefMfx4__`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 66, stage: `الثانية`, subject: `عقيدة`, lesson: 9, link: `https://youtu.be/-Vn6N8r3g7Q?si=vG5B3R3FKIiLdjEl`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 67, stage: `الثانية`, subject: `أحكام`, lesson: 9, link: `https://youtu.be/QEdnJqwyns0?si=tWRkiSSNBNE1B28A`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 68, stage: `الثانية`, subject: `أصول الفقه`, lesson: 9, link: `https://youtu.be/Xdub90TEsv0?si=HlMVSIphQ6Hd60DK`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 69, stage: `الثانية`, subject: `علوم القرآن`, lesson: 9, link: `https://youtu.be/I-GTIRtVBdg?si=g7KlDjNMrk21Xjf2`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 70, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 9, link: `https://youtu.be/_OLk-lnYnLs?si=piJ5i__n-t64BC9Z`, term: 1, lecturer: `أ / محمد بدوى` },
+      { serial: 71, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 9, link: `https://youtu.be/9AHgQI12OFk?si=-_8hF9BUwW1vTEZK`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 72, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 9, link: `https://youtu.be/VZfxWwZMfxE?si=Wzu7Ff94evqCDeYd`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 73, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 10, link: `https://youtu.be/2HalBN-L7K4?si=mJ81H7iqMrFC2mZV`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 74, stage: `الثانية`, subject: `عقيدة`, lesson: 10, link: `https://youtu.be/8WOZs4j8FHg?si=XNv_RnekY1jubvty`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 75, stage: `الثانية`, subject: `أحكام`, lesson: 10, link: `https://youtu.be/ImH_QDYxkic?si=kf05K7DKTdEv7MeJ`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 76, stage: `الثانية`, subject: `أصول الفقه`, lesson: 10, link: `https://youtu.be/zzNgCkTGeRA?si=FOiL2S5_7aFpcbBa`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 77, stage: `الثانية`, subject: `علوم القرآن`, lesson: 10, link: `https://youtu.be/71XnAqtlxaA?si=sOxJJkGwLbyeZLHW`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 78, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 10, link: `https://youtu.be/b45YWS9NCEE?si=-TRCmtyM7dyPHmE7`, term: 1, lecturer: `أ / محمد بدوى` },
+      { serial: 79, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 10, link: `https://youtu.be/0N8N3Nz8nUg?si=8_isJTXkMaL9BRQD`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 80, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 10, link: `https://youtu.be/_JWE65W-xKM?si=CtbRIbZqwRTntePk`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 81, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 11, link: `https://youtu.be/Z2TVfa9rP0I?si=P-RBia_rUIykKqp1`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 82, stage: `الثانية`, subject: `عقيدة`, lesson: 11, link: `https://youtu.be/WqdgBu2_Tco?si=XfxzLNSDvNr4elBJ`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 83, stage: `الثانية`, subject: `أحكام`, lesson: 11, link: `https://youtu.be/MNihsj2tKYU?si=FUBJfrHTtVRU4yRQ`, term: 2, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 84, stage: `الثانية`, subject: `أصول الفقه`, lesson: 11, link: `https://youtu.be/2eEDJXVHaZI?si=SQlSo9RXt3SnZ04D`, term: 2, lecturer: `د/ محمود الصاوي` },
+      { serial: 85, stage: `الثانية`, subject: `علوم القرآن`, lesson: 11, link: `https://youtu.be/kqzy2DhF1-o?si=Y2EZ8e3y6iacy4gN`, term: 2, lecturer: `د/ عمرو شعيب` },
+      { serial: 86, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 11, link: `https://youtu.be/Tj_uwE34Oxg?si=JqYLX_5Eqx85g_pj`, term: 2, lecturer: `أ / محمد بدوى` },
+      { serial: 87, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 11, link: `https://youtu.be/MJ3O4oYJSEw?si=9iARMN2kiWyE9-wk`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 88, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 11, link: `https://youtu.be/7C8tEJofTo8?si=s_mRAex_Rz9tkfHu`, term: 2, lecturer: `أ / أحمد عادل` },
+      { serial: 89, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 12, link: `https://youtu.be/10t25Yzxwqc?si=5ElAPvJAAMiPufsU`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 90, stage: `الثانية`, subject: `عقيدة`, lesson: 12, link: `https://youtu.be/0BIQwTl8ehI?si=uGwy9BA-s5IxXd-P`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 91, stage: `الثانية`, subject: `أحكام`, lesson: 12, link: `https://youtu.be/JlrKHDmdoq4?si=I8KbTUdaXlug6aK1`, term: 2, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 92, stage: `الثانية`, subject: `أصول الفقه`, lesson: 12, link: `https://youtu.be/3Ns_Rz07MLk?si=rLjY3hufbtGWNrwJ`, term: 2, lecturer: `د/ محمود الصاوي` },
+      { serial: 93, stage: `الثانية`, subject: `علوم القرآن`, lesson: 12, link: `https://youtu.be/KJNS0hm5Mvw?si=Imo0bsKHrzf4Ng5E`, term: 2, lecturer: `د/ عمرو شعيب` },
+      { serial: 94, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 12, link: `https://youtu.be/Ehmx4H1IkyQ?si=cBVN0UShc2SIURN7`, term: 2, lecturer: `أ / محمد بدوى` },
+      { serial: 95, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 12, link: `https://youtu.be/-uRPMQ9U2wM?si=SbxOgHRiws7GJFoC`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 96, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 12, link: `https://youtu.be/KJNS0hm5Mvw?si=Imo0bsKHrzf4Ng5E`, term: 2, lecturer: `أ / أحمد عادل` },
+      { serial: 97, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 13, link: `https://youtu.be/GFDy-y-W4nU?si=PSH0ivNN_mPKAa3q`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 99, stage: `الثانية`, subject: `أحكام`, lesson: 13, link: `https://youtu.be/_TgynmzQyb4?si=KmkYHxUfLLzWthEz`, term: 2, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 100, stage: `الثانية`, subject: `أصول الفقه`, lesson: 13, link: `https://youtu.be/5DVX-eqfjQY?si=n9aBU4Qlg4trk6Bi`, term: 2, lecturer: `د/ محمود الصاوي` },
+      { serial: 101, stage: `الثانية`, subject: `علوم القرآن`, lesson: 13, link: `https://youtu.be/jPVu4WyNTCE?si=hBCMioNlALhqPI7m`, term: 2, lecturer: `د/ عمرو شعيب` },
+      { serial: 102, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 13, link: `https://youtu.be/WmfAxMhxsog?si=BYUoe4WG8fwkMuFB`, term: 2, lecturer: `أ / محمد بدوى` },
+      { serial: 103, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 13, link: `https://youtu.be/29mSoi8j1CM?si=uRQIjn_XOCtR2w9S`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 104, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 13, link: `https://youtu.be/097YScyUEqU?si=KK-oR6fdkePT4sRA`, term: 2, lecturer: `أ / أحمد عادل` },
+      { serial: 105, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 14, link: `https://youtu.be/95_tmRGfDUo?si=wyOIsbQjiW8sd6Ky`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 107, stage: `الثانية`, subject: `أحكام`, lesson: 14, link: `https://youtu.be/8DSg_-HgPtg?si=ipMBxU-4f9TqPfWH`, term: 2, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 108, stage: `الثانية`, subject: `أصول الفقه`, lesson: 14, link: `https://youtu.be/f4PsnubvBds?si=fixivTPwzRvyQlmB`, term: 2, lecturer: `د/ محمود الصاوي` },
+      { serial: 109, stage: `الثانية`, subject: `علوم القرآن`, lesson: 14, link: `https://youtu.be/b2bGijtUF_8?si=k3y8V3dtKVeTSvhV`, term: 2, lecturer: `د/ عمرو شعيب` },
+      { serial: 110, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 14, link: `https://youtu.be/B1RYvh2H_-I?si=QpxYqdpIk-kdjjuE`, term: 2, lecturer: `أ / محمد بدوى` },
+      { serial: 111, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 14, link: `https://youtu.be/vy5B70Xi520?si=MclhCYXMirEts_DU`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 112, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 14, link: `https://youtu.be/E0A5_bfwwOM?si=5iUccmkSjEyxaYmk`, term: 2, lecturer: `أ / أحمد عادل` },
+      { serial: 113, stage: `الثانية`, subject: `القرآن وتفسيره`, lesson: 15, link: `https://youtu.be/FCDXMCCepcA?si=b4NLKeylyRFo0iNe`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 115, stage: `الثانية`, subject: `أحكام`, lesson: 15, link: `https://youtu.be/E0A5_bfwwOM?si=5iUccmkSjEyxaYmk`, term: 2, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 116, stage: `الثانية`, subject: `أصول الفقه`, lesson: 15, link: `https://youtu.be/a0a8TYb7NUI?si=No8UJU6vfuz83uf9`, term: 2, lecturer: `د/ محمود الصاوي` },
+      { serial: 117, stage: `الثانية`, subject: `علوم القرآن`, lesson: 15, link: `https://youtu.be/qqGt0M00VqM?si=KfcKS5na4RwXmB1B`, term: 2, lecturer: `د/ عمرو شعيب` },
+      { serial: 118, stage: `الثانية`, subject: `مصطلح الحديث`, lesson: 15, link: `https://youtu.be/no-19_9aXBc?si=JecKfQLA1JZXdf6Y`, term: 2, lecturer: `أ / محمد بدوى` },
+      { serial: 119, stage: `الثانية`, subject: `تاريخ الخلفاء الراشدين`, lesson: 15, link: `https://youtu.be/MAq-OZurZps?si=95yaT8Ph9UTIWw2n`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 120, stage: `الثانية`, subject: `تذوق لغوى`, lesson: 15, link: `https://youtu.be/u0AvdYn2TOM?si=Va6Um8F56hwljbBm`, term: 2, lecturer: `أ / أحمد عادل` },
+      { serial: 121, stage: `الثالثة`, subject: `القرآن وتفسيره`, lesson: 1, link: `https://youtu.be/4KJaluWxnKY?si=d5CeAl6s7307cqpB`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 122, stage: `الثالثة`, subject: `عقيدة`, lesson: 1, link: `https://youtu.be/6FQWpQXMMn0?si=wPBgW6riBw3pI6Ku`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 123, stage: `الثالثة`, subject: `أحكام`, lesson: 1, link: `https://youtu.be/4hEaq-UNOpg?si=uKeAZ-ZkK0gVmiRs`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 124, stage: `الثالثة`, subject: `أصول الفقه`, lesson: 1, link: `https://youtu.be/hBz2-BxNh8Q?si=RMCHTcCaWEnqkj29`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 125, stage: `الثالثة`, subject: `علوم القرآن`, lesson: 1, link: `https://youtu.be/pno7DWRNiYU?si=zpqnjXWv3FQilCbx`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 126, stage: `الثالثة`, subject: `تخريج حديث`, lesson: 1, link: `https://youtu.be/5kOr7i6Aa7I?si=9V3peL1fV3V1ObWH`, term: 1, lecturer: `ش/ مؤمن البدوي` },
+      { serial: 127, stage: `الثالثة`, subject: `تاريخ وسيرة وحضارة`, lesson: 1, link: `https://youtu.be/i3OWpdSrUjk?si=hkUlrPE4k2b1cDoV`, term: 1, lecturer: `د/ أشرف حامد` },
+      { serial: 128, stage: `الثالثة`, subject: `لغة وأدب`, lesson: 1, link: `https://youtu.be/PT1nBk8mikA?si=a8xHtFKYGx9miKte`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 129, stage: `الثالثة`, subject: `سلوك وأخلاق`, lesson: 1, link: `https://youtu.be/_FnXFU6ebc8?si=mgXjH3Uza6dtJA8j`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 130, stage: `الثالثة`, subject: `القرآن وتفسيره`, lesson: 2, link: `https://youtu.be/Sq9Jej4j42w?si=Q7XWPLUFXFtoofHh`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 131, stage: `الثالثة`, subject: `عقيدة`, lesson: 2, link: `https://youtu.be/NE8nXhAefqg?si=pKPvpTjdpvBRVVWF`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 132, stage: `الثالثة`, subject: `أحكام`, lesson: 2, link: `https://youtu.be/phYVvPtDKU4?si=a-P9m_Lc9RnDpwWh`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 133, stage: `الثالثة`, subject: `أصول الفقه`, lesson: 2, link: `https://youtu.be/56y-mJRxucE?si=QEnagFjfRLTSDika`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 134, stage: `الثالثة`, subject: `علوم القرآن`, lesson: 2, link: `https://youtu.be/Ffc6oasusL4?si=wVggvgA194wnk_Lt`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 135, stage: `الثالثة`, subject: `تخريج حديث`, lesson: 2, link: `https://youtu.be/mD3FMouiXdU?si=KtNbJ8LnIBERVHwk`, term: 1, lecturer: `ش/ مؤمن البدوي` },
+      { serial: 136, stage: `الثالثة`, subject: `تاريخ وسيرة وحضارة`, lesson: 2, link: `https://youtu.be/k1IMXBbjzoE?si=R7D92nMP8Epl0qJg`, term: 1, lecturer: `د/ أشرف حامد` },
+      { serial: 137, stage: `الثالثة`, subject: `لغة وأدب`, lesson: 2, link: `https://youtu.be/6lxtKmV86E4?si=K9FGNvHYgpDRTz4E`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 138, stage: `الثالثة`, subject: `سلوك وأخلاق`, lesson: 2, link: `https://youtu.be/OVowNgEPjdw?si=D6KsjHuNfJJbGQM3`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 139, stage: `الثالثة`, subject: `القرآن وتفسيره`, lesson: 3, link: `https://youtu.be/u1LDKDv8B48?si=bJTj5S0xZ9-7nzbz`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 140, stage: `الثالثة`, subject: `عقيدة`, lesson: 3, link: `https://youtu.be/hGYBht6Yj2Y?si=bP0AMTPTxRQNO627`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 141, stage: `الثالثة`, subject: `أحكام`, lesson: 3, link: `https://youtu.be/COjJY4SUMgk?si=u_daNAtedKPYLytY`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 142, stage: `الثالثة`, subject: `أصول الفقه`, lesson: 3, link: `https://youtu.be/M_HTaguloTo?si=y7-VpoQ9TlMD75ri`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 143, stage: `الثالثة`, subject: `علوم القرآن`, lesson: 3, link: `https://youtu.be/taE9K35pCVI?si=Z1Ts-jZPbtmKi1NT`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 144, stage: `الثالثة`, subject: `تخريج حديث`, lesson: 3, link: `https://youtu.be/20ksoa1L46o?si=254z30hNjWhDkzvp`, term: 1, lecturer: `ش/ مؤمن البدوي` },
+      { serial: 145, stage: `الثالثة`, subject: `تاريخ وسيرة وحضارة`, lesson: 3, link: `https://youtu.be/4ryKGmYlYLc?si=Yo2dWNi7kiWCzu9e`, term: 1, lecturer: `د/ أشرف حامد` },
+      { serial: 146, stage: `الثالثة`, subject: `لغة وأدب`, lesson: 3, link: `https://youtu.be/aWdrZUQIJBk?si=uTnXlHKSBtrmq67K`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 147, stage: `الثالثة`, subject: `سلوك وأخلاق`, lesson: 3, link: `https://youtu.be/AAo52S_BLYo?si=hMI8PYISqzM-A_bx`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 148, stage: `الثالثة`, subject: `القرآن وتفسيره`, lesson: 4, link: `https://youtu.be/sxvcRQ3nPhQ?si=Y0N3zDOe0DqoHZ3y`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 149, stage: `الثالثة`, subject: `عقيدة`, lesson: 4, link: `https://youtu.be/Sd3XR0YWVZE?si=oHwLWAKXSa_3Wst6`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 150, stage: `الثالثة`, subject: `أحكام`, lesson: 4, link: `https://youtu.be/lWxpsBcDGKE?si=JLVZWtW-L39dd06t`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 151, stage: `الثالثة`, subject: `أصول الفقه`, lesson: 4, link: `https://youtu.be/xk58pYsbS2U?si=S1En8BqsHu6TimSL`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 152, stage: `الثالثة`, subject: `علوم القرآن`, lesson: 4, link: `https://youtu.be/T690qXAdpok?si=io4bPQnTjlzEdvPz`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 153, stage: `الثالثة`, subject: `تخريج حديث`, lesson: 4, link: `https://youtu.be/vUt5bIQeb4g?si=C_Of_3PCWxw6CSF_`, term: 1, lecturer: `ش/ مؤمن البدوي` },
+      { serial: 154, stage: `الثالثة`, subject: `تاريخ وسيرة وحضارة`, lesson: 4, link: `https://youtu.be/RKHLPw0dDvk?si=sarzU22VVbdnZbeU`, term: 1, lecturer: `د/ أشرف حامد` },
+      { serial: 155, stage: `الثالثة`, subject: `لغة وأدب`, lesson: 4, link: `https://youtu.be/UMaHXs56Z-4?si=8GdwvpEWA4XM4iI3`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 156, stage: `الثالثة`, subject: `سلوك وأخلاق`, lesson: 4, link: `https://youtu.be/79NHSUwfptc?si=EaR8K8d02E0WM5JZ`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 157, stage: `الثالثة`, subject: `القرآن وتفسيره`, lesson: 5, link: `https://youtu.be/l3YYeJStIQc?si=qLi9d5abBtwh7Yg5`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 158, stage: `الثالثة`, subject: `عقيدة`, lesson: 5, link: `https://youtu.be/iiOxDrnCdfI?si=q2LUIquZBG53qdzX`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 159, stage: `الثالثة`, subject: `أحكام`, lesson: 5, link: `https://youtu.be/861dIEND5nI?si=osd4f6GDCP-YE_Xa`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 160, stage: `الثالثة`, subject: `أصول الفقه`, lesson: 5, link: `https://youtu.be/xlCNuQ7mPMQ?si=1kobd8ZVZTBfjQoa`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 161, stage: `الثالثة`, subject: `علوم القرآن`, lesson: 5, link: `https://youtu.be/jVQpGVtoMQY?si=mImJXNjMtm4Qc82-`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 162, stage: `الثالثة`, subject: `تخريج حديث`, lesson: 5, link: `https://youtu.be/8fhsQNCWZFs?si=g0sUOHKrWn7NZFhi`, term: 1, lecturer: `ش/ مؤمن البدوي` },
+      { serial: 163, stage: `الثالثة`, subject: `تاريخ وسيرة وحضارة`, lesson: 5, link: `https://youtu.be/9PBjaXBcx5Q?si=8Rj66jGp5dKa8DvB&`, term: 1, lecturer: `د/ أشرف حامد` },
+      { serial: 164, stage: `الثالثة`, subject: `لغة وأدب`, lesson: 5, link: `https://youtu.be/jjXB_sNrQmY?si=0KMh2OlmnTk0hIy8`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 165, stage: `الثالثة`, subject: `سلوك وأخلاق`, lesson: 5, link: `https://youtu.be/4SK71Rnu6Z0?si=BBvy2onH88H1v_Na`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 166, stage: `الثالثة`, subject: `القرآن وتفسيره`, lesson: 6, link: `https://youtu.be/a_oovQj_sH0?si=kOPEf7QMHI6T1haP`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 167, stage: `الثالثة`, subject: `عقيدة`, lesson: 6, link: `https://youtu.be/An9N4VBvspM?si=Gf-yHCno_7ckrRGB`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 168, stage: `الثالثة`, subject: `أحكام`, lesson: 6, link: `https://youtu.be/rfvo9Kexx_4?si=_pAKidJbkIby-Uho`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 169, stage: `الثالثة`, subject: `أصول الفقه`, lesson: 6, link: `https://youtu.be/0yXpFOOiXTI?si=fxB1Ks_qdbirJoVH`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 170, stage: `الثالثة`, subject: `علوم القرآن`, lesson: 6, link: `https://youtu.be/0rvUczIkVJY?si=7-1IHQOjUtkGpevU`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 171, stage: `الثالثة`, subject: `تخريج حديث`, lesson: 6, link: `https://youtu.be/nlM-USx6d90?si=4h0EJLx6qLDtrgMA`, term: 1, lecturer: `ش/ مؤمن البدوي` },
+      { serial: 172, stage: `الثالثة`, subject: `تاريخ وسيرة وحضارة`, lesson: 6, link: `https://youtu.be/GiRpkZOrPfo?si=xTO86XIVSB4kzl8D`, term: 1, lecturer: `د/ أشرف حامد` },
+      { serial: 173, stage: `الثالثة`, subject: `لغة وأدب`, lesson: 6, link: `https://youtu.be/u7API6rvhos?si=x-9qjP-U0AhlhE1B`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 174, stage: `الثالثة`, subject: `سلوك وأخلاق`, lesson: 6, link: `https://youtu.be/4_WRHv44Kfg?si=cupGratGXz3ksqTr`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 175, stage: `الثالثة`, subject: `القرآن وتفسيره`, lesson: 7, link: `https://youtu.be/yu3iJsUsz3o?si=ixM44kvQ8JArsv_w`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 176, stage: `الثالثة`, subject: `عقيدة`, lesson: 7, link: `https://youtu.be/3gMyCgBgXRw?si=XnH3eHUL-HLbl-1r`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 177, stage: `الثالثة`, subject: `أحكام`, lesson: 7, link: `https://youtu.be/KSfTpEqwSZA?si=9LNGq1YU14LwTm4o`, term: 1, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 178, stage: `الثالثة`, subject: `أصول الفقه`, lesson: 7, link: `https://youtu.be/zRNgIw8giGs?si=tAH-iIxkMBRwVvoL`, term: 1, lecturer: `د/ محمود الصاوي` },
+      { serial: 179, stage: `الثالثة`, subject: `علوم القرآن`, lesson: 7, link: `https://youtu.be/Zj5PNYVOTKM?si=bPx0uVsXFKobXZn7`, term: 1, lecturer: `د/ عمرو شعيب` },
+      { serial: 180, stage: `الثالثة`, subject: `تخريج حديث`, lesson: 7, link: `https://youtu.be/TKesbD7erM4?si=1a7V9ETL17ILp6MN`, term: 1, lecturer: `ش/ مؤمن البدوي` },
+      { serial: 181, stage: `الثالثة`, subject: `تاريخ وسيرة وحضارة`, lesson: 7, link: `https://youtu.be/yqdKA5prK5k?si=1-TA8fhG0FY7ixjn`, term: 1, lecturer: `د/ أشرف حامد` },
+      { serial: 182, stage: `الثالثة`, subject: `لغة وأدب`, lesson: 7, link: `https://youtu.be/cB2Fr7N0D5c?si=uhZp0hAPzyyl3XWx`, term: 1, lecturer: `أ / أحمد عادل` },
+      { serial: 183, stage: `الثالثة`, subject: `سلوك وأخلاق`, lesson: 7, link: `https://youtu.be/39-wTvQTDds?si=1hDEUW6-2pHeBnHN`, term: 1, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 184, stage: `الثالثة`, subject: `القرآن وتفسيره`, lesson: 8, link: `https://youtu.be/eMPb418DMww?si=Nh7O9YNM7W3emXw_`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 185, stage: `الثالثة`, subject: `عقيدة`, lesson: 8, link: `https://youtu.be/ucNZmH0Y0ts?si=_INO1pO5AGVeEuCD`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 186, stage: `الثالثة`, subject: `أحكام`, lesson: 8, link: `https://youtu.be/aXMhxiUW67g?si=KzXcblfOFWrNxWCr`, term: 2, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 187, stage: `الثالثة`, subject: `أصول الفقه`, lesson: 8, link: `https://youtu.be/gYU84_gvMfc?si=UtgatSyIJK51FPOR`, term: 2, lecturer: `د/ محمود الصاوي` },
+      { serial: 188, stage: `الثالثة`, subject: `علوم القرآن`, lesson: 8, link: `https://youtu.be/V3rKB6uvKLI?si=IqvK9jp0yMfrqEQO`, term: 2, lecturer: `د/ عمرو شعيب` },
+      { serial: 189, stage: `الثالثة`, subject: `تخريج حديث`, lesson: 8, link: `https://youtu.be/xlU_Ui4stWk?si=eDR77E5SRU1CMNO8`, term: 2, lecturer: `ش/ مؤمن البدوي` },
+      { serial: 190, stage: `الثالثة`, subject: `تاريخ وسيرة وحضارة`, lesson: 8, link: `https://youtu.be/aFgPlu6wuH8?si=_AOP5zji6lj6WmA3`, term: 2, lecturer: `د/ أشرف حامد` },
+      { serial: 191, stage: `الثالثة`, subject: `لغة وأدب`, lesson: 8, link: `https://youtu.be/2Q5JhIbjunk?si=4dVEHUvJLUt1-QiL`, term: 2, lecturer: `أ / أحمد عادل` },
+      { serial: 192, stage: `الثالثة`, subject: `سلوك وأخلاق`, lesson: 8, link: `https://youtu.be/1TlZkIE-Mzk?si=bDLrYj7w22vxLExQ`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 193, stage: `الثالثة`, subject: `القرآن وتفسيره`, lesson: 9, link: `https://youtu.be/FlVOjnYkVa4?si=JtYKRePFLnRUCXDV`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 194, stage: `الثالثة`, subject: `عقيدة`, lesson: 9, link: `https://youtu.be/sI7WX-ZnErg?si=-RH4dAnKnyKG_kjX`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 195, stage: `الثالثة`, subject: `أحكام`, lesson: 9, link: `https://youtu.be/Xt1YTUST3hw?si=p0d-Yz8CM_75zbKe`, term: 2, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 196, stage: `الثالثة`, subject: `أصول الفقه`, lesson: 9, link: `https://youtu.be/z_yX5D_Je-I?si=C_zsnr3nV8pe1Qnj`, term: 2, lecturer: `د/ محمود الصاوي` },
+      { serial: 197, stage: `الثالثة`, subject: `علوم القرآن`, lesson: 9, link: `https://youtu.be/ALeWu_hWjOQ?si=3TooZoc-ajj07BYm`, term: 2, lecturer: `د/ عمرو شعيب` },
+      { serial: 198, stage: `الثالثة`, subject: `تخريج حديث`, lesson: 9, link: `https://youtu.be/-IKuEZU69_E?si=pxq5J_CHQ_dQqX2Z`, term: 2, lecturer: `ش/ مؤمن البدوي` },
+      { serial: 199, stage: `الثالثة`, subject: `تاريخ وسيرة وحضارة`, lesson: 9, link: `https://youtu.be/0vUjvSM_TFQ?si=d_qWxAQd5fhpTJyU`, term: 2, lecturer: `د/ أشرف حامد` },
+      { serial: 200, stage: `الثالثة`, subject: `لغة وأدب`, lesson: 9, link: `https://youtu.be/DZgEchHMdGo?si=Dl_rTbolMYGGXz9O`, term: 2, lecturer: `أ / أحمد عادل` },
+      { serial: 201, stage: `الثالثة`, subject: `سلوك وأخلاق`, lesson: 9, link: `https://youtu.be/ZOLOYP7voe4?si=rC1hOURTD863n1SM`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 202, stage: `الثالثة`, subject: `القرآن وتفسيره`, lesson: 10, link: `https://youtu.be/x79T4NXvhtE?si=bkFPwFfA4vwgxoXv`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 203, stage: `الثالثة`, subject: `عقيدة`, lesson: 10, link: `https://youtu.be/nBYKwG9RMKo?si=vRDPhNPbI2Vtbc6M`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 204, stage: `الثالثة`, subject: `أحكام`, lesson: 10, link: `https://youtu.be/95GtCZvHeN8?si=B3eMRMhppwQ890s-`, term: 2, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 205, stage: `الثالثة`, subject: `أصول الفقه`, lesson: 10, link: `https://youtu.be/uNydvVzGFjQ?si=_6EW1VtvU3tlOc35`, term: 2, lecturer: `د/ محمود الصاوي` },
+      { serial: 206, stage: `الثالثة`, subject: `علوم القرآن`, lesson: 10, link: `https://youtu.be/nTo8a8AXwMg?si=88h9P1uOp2_VBku5`, term: 2, lecturer: `د/ عمرو شعيب` },
+      { serial: 207, stage: `الثالثة`, subject: `تخريج حديث`, lesson: 10, link: `https://youtu.be/ljI3xdc62Xs?si=sbrGmLfgnupe3D-L`, term: 2, lecturer: `ش/ مؤمن البدوي` },
+      { serial: 208, stage: `الثالثة`, subject: `تاريخ وسيرة وحضارة`, lesson: 10, link: `https://youtu.be/br0xN8RFk-E?si=n1cQlbgP4Xtbn5Rg`, term: 2, lecturer: `د/ أشرف حامد` },
+      { serial: 209, stage: `الثالثة`, subject: `لغة وأدب`, lesson: 10, link: `https://youtu.be/GEFwYvcHkWw?si=L9ksmpZqVJL4B8l_`, term: 2, lecturer: `أ / أحمد عادل` },
+      { serial: 210, stage: `الثالثة`, subject: `سلوك وأخلاق`, lesson: 10, link: `https://youtu.be/Dnt4H8RfhcY?si=7_ADZsA5Eg2EpLkE`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 211, stage: `الثالثة`, subject: `القرآن وتفسيره`, lesson: 11, link: `https://youtu.be/_1eio1bGhIY?si=nfj8_i-DyvWcxkQ9`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 212, stage: `الثالثة`, subject: `عقيدة`, lesson: 11, link: `https://youtu.be/Vqv3-7M5Y9g?si=uXtA223Z9YTjE1oZ`, term: 2, lecturer: `أ.د / أحمد النقيب` },
+      { serial: 213, stage: `الثالثة`, subject: `أحكام`, lesson: 11, link: `https://youtu.be/iqIxVkqahOc?si=bq3G2FzhDT32avQl`, term: 2, lecturer: `أ / البخاري عبد الرحيم` },
+      { serial: 214, stage: `الثالثة`, subject: `أصول الفقه`, lesson: 11, link: `https://youtu.be/0EVUz4v8lh4?si=0F8eESB4GSfhmGla`, term: 2, lecturer: `د/ محمود الصاوي` },
+      { serial: 215, stage: `الثالثة`, subject: `علوم القرآن`, lesson: 11, link: `https://youtu.be/fJhxn40zT2Y?si=c01N80P-kaF-AYd9`, term: 2, lecturer: `د/ عمرو شعيب` },
+      { serial: 216, stage: `الثالثة`, subject: `تخريج حديث`, lesson: 11, link: `https://youtu.be/QRV4S6DX9o0?si=hiOkiBkMR82h-fp5`, term: 2, lecturer: `ش/ مؤمن البدوي` },
+      { serial: 217, stage: `الثالثة`, subject: `تاريخ وسيرة وحضارة`, lesson: 11, link: `https://youtu.be/G5ZormC8-34?si=R4Ok7ktmxnoRNypK`, term: 2, lecturer: `د/ أشرف حامد` }
+    ];
+
+    const DUPLICATE_SERIALS = new Set([54, 56, 93, 96, 112, 115]);
+
+    const appState = {
+      search: ``,
+      stage: ``,
+      term: ``,
+      subject: ``,
+      lecturer: ``,
+      watchFilter: `all`,
+      auditFilter: `all`,
+      viewMode: `table`,
+      sortBy: `serial`,
+      sortDir: `asc`,
+      theme: `light`,
+      auditExpanded: true,
+      watchedSerials: [],
+      hiddenColumns: {},
+      modalSerial: null,
+      expandedTreeNodes: {
+        stage_الثانية: true,
+        stage_الثالثة: true,
+        term_الثانية_1: false,
+        term_الثانية_2: false,
+        term_الثالثة_1: false,
+        term_الثالثة_2: false
+      }
+    };
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function extractYoutubeId(url) {
+      const m = String(url).match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+      return m ? m[1] : ``;
+    }
+
+    function isWatched(serial) {
+      return appState.watchedSerials.indexOf(serial) !== -1;
+    }
+
+    function showStatus(message) {
+      const el = document.getElementById(`global-status-msg`);
+      if (el) el.textContent = message;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            watchedSerials: appState.watchedSerials,
+            theme: appState.theme,
+            viewMode: appState.viewMode,
+            hiddenColumns: appState.hiddenColumns
+          });
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const label = document.getElementById(`theme-label`);
+      if (label) {
+        label.textContent = appState.theme === `dark` ? `الوضع النهاري` : `الوضع الليلي`;
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      persistState();
+    }
+
+    function toggleAuditPanel() {
+      appState.auditExpanded = !appState.auditExpanded;
+      const body = document.getElementById(`audit-body`);
+      const btn = document.getElementById(`btn-toggle-audit`);
+      if (body) body.classList.toggle(`is-collapsed`, !appState.auditExpanded);
+      if (btn) {
+        btn.setAttribute(`aria-expanded`, appState.auditExpanded ? `true` : `false`);
+        btn.textContent = appState.auditExpanded ? `إخفاء التنبيهات` : `إظهار التنبيهات`;
+      }
+    }
+
+    function getUniqueValues(list, key) {
+      const seen = new Set();
+      const out = [];
+      for (let i = 0; i < list.length; i++) {
+        const val = list[i][key];
+        if (!seen.has(val)) {
+          seen.add(val);
+          out.push(val);
+        }
+      }
+      return out;
+    }
+
+    function populateFilterDropdowns() {
+      const subjSelect = document.getElementById(`filter-subject`);
+      const lectSelect = document.getElementById(`filter-lecturer`);
+      const stageVal = appState.stage;
+
+      const scoped = stageVal ? LECTURES.filter(function (item) { return item.stage === stageVal; }) : LECTURES;
+      const subjects = getUniqueValues(scoped, `subject`);
+      const lecturers = getUniqueValues(scoped, `lecturer`);
+
+      if (subjSelect) {
+        const prev = appState.subject;
+        let html = `<option value="">جميع المواد (${subjects.length})</option>`;
+        for (let i = 0; i < subjects.length; i++) {
+          html += `<option value="${escapeHtml(subjects[i])}">${escapeHtml(subjects[i])}</option>`;
+        }
+        subjSelect.innerHTML = html;
+        if (subjects.indexOf(prev) !== -1) {
+          subjSelect.value = prev;
+        } else {
+          appState.subject = ``;
+          subjSelect.value = ``;
+        }
+      }
+
+      if (lectSelect) {
+        const prevL = appState.lecturer;
+        let htmlL = `<option value="">جميع المحاضرين (${lecturers.length})</option>`;
+        for (let i = 0; i < lecturers.length; i++) {
+          htmlL += `<option value="${escapeHtml(lecturers[i])}">${escapeHtml(lecturers[i])}</option>`;
+        }
+        lectSelect.innerHTML = htmlL;
+        if (lecturers.indexOf(prevL) !== -1) {
+          lectSelect.value = prevL;
+        } else {
+          appState.lecturer = ``;
+          lectSelect.value = ``;
+        }
+      }
+    }
+
+    function getFilteredLectures() {
+      const q = appState.search.trim().toLowerCase();
+      const filtered = LECTURES.filter(function (row) {
+        if (appState.stage && row.stage !== appState.stage) return false;
+        if (appState.term && String(row.term) !== appState.term) return false;
+        if (appState.subject && row.subject !== appState.subject) return false;
+        if (appState.lecturer && row.lecturer !== appState.lecturer) return false;
+
+        if (appState.watchFilter === `watched` && !isWatched(row.serial)) return false;
+        if (appState.watchFilter === `unwatched` && isWatched(row.serial)) return false;
+
+        if (appState.auditFilter === `duplicates` && !DUPLICATE_SERIALS.has(row.serial)) return false;
+
+        if (q) {
+          const hay = (
+            String(row.serial) + ` ` +
+            row.stage + ` ` +
+            row.subject + ` ` +
+            String(row.lesson) + ` ` +
+            row.lecturer + ` ` +
+            row.link
+          ).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      const dir = appState.sortDir === `desc` ? -1 : 1;
+      const key = appState.sortBy;
+      filtered.sort(function (a, b) {
+        const va = a[key];
+        const vb = b[key];
+        if (typeof va === `number` && typeof vb === `number`) {
+          return (va - vb) * dir;
+        }
+        return String(va).localeCompare(String(vb), `ar`) * dir;
+      });
+
+      return filtered;
+    }
+
+    function syncControlsFromState() {
+      const searchEl = document.getElementById(`search-input`);
+      const stageEl = document.getElementById(`filter-stage`);
+      const termEl = document.getElementById(`filter-term`);
+      const subjEl = document.getElementById(`filter-subject`);
+      const lectEl = document.getElementById(`filter-lecturer`);
+      const watchEl = document.getElementById(`filter-watch`);
+      const auditEl = document.getElementById(`filter-audit`);
+
+      if (searchEl && searchEl.value !== appState.search) searchEl.value = appState.search;
+      if (stageEl) stageEl.value = appState.stage;
+      if (termEl) termEl.value = appState.term;
+      if (subjEl) subjEl.value = appState.subject;
+      if (lectEl) lectEl.value = appState.lecturer;
+      if (watchEl) watchEl.value = appState.watchFilter;
+      if (auditEl) auditEl.value = appState.auditFilter;
+    }
+
+    function onStageSelectChange() {
+      const stageEl = document.getElementById(`filter-stage`);
+      appState.stage = stageEl ? stageEl.value : ``;
+      populateFilterDropdowns();
+      onFilterInputChange();
+    }
+
+    function onFilterInputChange() {
+      const searchEl = document.getElementById(`search-input`);
+      const stageEl = document.getElementById(`filter-stage`);
+      const termEl = document.getElementById(`filter-term`);
+      const subjEl = document.getElementById(`filter-subject`);
+      const lectEl = document.getElementById(`filter-lecturer`);
+      const watchEl = document.getElementById(`filter-watch`);
+      const auditEl = document.getElementById(`filter-audit`);
+
+      appState.search = searchEl ? searchEl.value : ``;
+      appState.stage = stageEl ? stageEl.value : ``;
+      appState.term = termEl ? termEl.value : ``;
+      appState.subject = subjEl ? subjEl.value : ``;
+      appState.lecturer = lectEl ? lectEl.value : ``;
+      appState.watchFilter = watchEl ? watchEl.value : `all`;
+      appState.auditFilter = auditEl ? auditEl.value : `all`;
+
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      appState.search = ``;
+      appState.stage = ``;
+      appState.term = ``;
+      appState.subject = ``;
+      appState.lecturer = ``;
+      appState.watchFilter = `all`;
+      appState.auditFilter = `all`;
+      populateFilterDropdowns();
+      syncControlsFromState();
+      renderAll();
+      showStatus(`تمت استعادة عرض جميع المحاضرات (214 محاضرة).`);
+    }
+
+    function filterDuplicateRows() {
+      appState.search = ``;
+      appState.stage = ``;
+      appState.term = ``;
+      appState.subject = ``;
+      appState.lecturer = ``;
+      appState.watchFilter = `all`;
+      appState.auditFilter = `duplicates`;
+      appState.viewMode = `table`;
+      populateFilterDropdowns();
+      syncControlsFromState();
+      renderAll();
+      showStatus(`تمت تصفية السجلات الستة ذات الروابط المكررة للمراجعة.`);
+    }
+
+    function selectHierarchyFilter(stage, term, subject, lecturer) {
+      appState.stage = stage || ``;
+      appState.term = term ? String(term) : ``;
+      appState.subject = subject || ``;
+      appState.lecturer = lecturer || ``;
+      populateFilterDropdowns();
+      syncControlsFromState();
+      renderAll();
+    }
+
+    function toggleTreeBranch(key) {
+      appState.expandedTreeNodes[key] = !appState.expandedTreeNodes[key];
+      renderHierarchyTree();
+    }
+
+    function renderHierarchyTree() {
+      const container = document.getElementById(`hierarchy-tree`);
+      if (!container) return;
+
+      const stages = [`الثانية`, `الثالثة`];
+      const allActive = !appState.stage && !appState.term && !appState.subject && !appState.lecturer;
+
+      let html = `<ul class="tree-list">`;
+      html += `<li>
+        <button type="button" class="tree-btn ${allActive ? `is-active` : ``}" onclick="selectHierarchyFilter('', '', '', '')">
+          <span>جميع المراحل</span>
+          <span class="tree-count">${LECTURES.length}</span>
+        </button>
+      </li>`;
+
+      for (let s = 0; s < stages.length; s++) {
+        const st = stages[s];
+        const stageItems = LECTURES.filter(function (r) { return r.stage === st; });
+        const stageActive = appState.stage === st && !appState.term && !appState.subject;
+        const stageKey = `stage_${st}`;
+        const isStageOpen = Boolean(appState.expandedTreeNodes[stageKey]);
+
+        html += `<li>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <button type="button" class="btn btn-sm" style="min-height:34px; padding:0 8px;" aria-expanded="${isStageOpen}" onclick="toggleTreeBranch('${stageKey}')">${isStageOpen ? `−` : `+`}</button>
+            <button type="button" class="tree-btn ${stageActive ? `is-active` : ``}" onclick="selectHierarchyFilter('${st}', '', '', '')">
+              <span>المرحلة ${st}</span>
+              <span class="tree-count">${stageItems.length}</span>
+            </button>
+          </div>`;
+
+        if (isStageOpen) {
+          html += `<ul class="tree-children">`;
+          const terms = [1, 2];
+          for (let t = 0; t < terms.length; t++) {
+            const tm = terms[t];
+            const termItems = stageItems.filter(function (r) { return r.term === tm; });
+            const termActive = appState.stage === st && appState.term === String(tm) && !appState.subject;
+            const termKey = `term_${st}_${tm}`;
+            const isTermOpen = Boolean(appState.expandedTreeNodes[termKey]);
+
+            html += `<li>
+              <div style="display:flex; gap:4px; align-items:center;">
+                <button type="button" class="btn btn-sm" style="min-height:30px; padding:0 7px;" aria-expanded="${isTermOpen}" onclick="toggleTreeBranch('${termKey}')">${isTermOpen ? `−` : `+`}</button>
+                <button type="button" class="tree-btn tree-sub-btn ${termActive ? `is-active` : ``}" onclick="selectHierarchyFilter('${st}', ${tm}, '', '')">
+                  <span>الترم ${tm}</span>
+                  <span class="tree-count">${termItems.length}</span>
+                </button>
+              </div>`;
+
+            if (isTermOpen) {
+              const subjs = getUniqueValues(termItems, `subject`);
+              html += `<ul class="tree-children">`;
+              for (let j = 0; j < subjs.length; j++) {
+                const sb = subjs[j];
+                const sbItems = termItems.filter(function (r) { return r.subject === sb; });
+                const sbLecturer = sbItems[0] ? sbItems[0].lecturer : ``;
+                const sbActive = appState.stage === st && appState.term === String(tm) && appState.subject === sb;
+                html += `<li>
+                  <button type="button" class="tree-btn tree-leaf-btn ${sbActive ? `is-active` : ``}" onclick="selectHierarchyFilter('${escapeHtml(st)}', ${tm}, '${escapeHtml(sb)}', '')">
+                    <span>${escapeHtml(sb)} <small>(${escapeHtml(sbLecturer)})</small></span>
+                    <span class="tree-count">${sbItems.length}</span>
+                  </button>
+                </li>`;
+              }
+              html += `</ul>`;
+            }
+            html += `</li>`;
+          }
+          html += `</ul>`;
+        }
+        html += `</li>`;
+      }
+      html += `</ul>`;
+      container.innerHTML = html;
+    }
+
+    function renderProgressAndKPIs(filtered) {
+      const total = LECTURES.length;
+      const watchedTotal = appState.watchedSerials.length;
+      const pctTotal = total ? Math.round((watchedTotal / total) * 100) : 0;
+
+      const s2 = LECTURES.filter(function (r) { return r.stage === `الثانية`; });
+      const s3 = LECTURES.filter(function (r) { return r.stage === `الثالثة`; });
+      const s2Watched = s2.filter(function (r) { return isWatched(r.serial); }).length;
+      const s3Watched = s3.filter(function (r) { return isWatched(r.serial); }).length;
+      const s2Pct = Math.round((s2Watched / s2.length) * 100);
+      const s3Pct = Math.round((s3Watched / s3.length) * 100);
+
+      const totalEl = document.getElementById(`kpi-total`);
+      const filteredNoteEl = document.getElementById(`kpi-filtered-note`);
+      const pctEl = document.getElementById(`kpi-progress-pct`);
+      const countEl = document.getElementById(`kpi-progress-count`);
+      const barEl = document.getElementById(`kpi-progress-bar`);
+      const stageNoteEl = document.getElementById(`kpi-stage-progress-note`);
+      const subjLectEl = document.getElementById(`kpi-subjects-lecturers`);
+      const resultsBadgeEl = document.getElementById(`results-count-label`);
+
+      const uniqueSubjects = getUniqueValues(LECTURES, `subject`).length;
+      const uniqueLecturers = getUniqueValues(LECTURES, `lecturer`).length;
+
+      if (totalEl) totalEl.textContent = String(total);
+      if (filteredNoteEl) filteredNoteEl.textContent = `المعروض حاليًا: ${filtered.length} محاضرة`;
+      if (pctEl) pctEl.textContent = `${pctTotal}%`;
+      if (countEl) countEl.textContent = `${watchedTotal} من ${total} محاضرة`;
+      if (barEl) barEl.style.width = `${pctTotal}%`;
+      if (stageNoteEl) stageNoteEl.textContent = `الثانية: ${s2Pct}% (${s2Watched}/${s2.length}) · الثالثة: ${s3Pct}% (${s3Watched}/${s3.length})`;
+      if (subjLectEl) subjLectEl.textContent = `${uniqueSubjects} / ${uniqueLecturers}`;
+      if (resultsBadgeEl) resultsBadgeEl.textContent = `عرض ${filtered.length} من أصل ${total} محاضرة`;
+
+      // Per-subject & stage progress grid
+      const grid = document.getElementById(`subject-progress-grid`);
+      if (!grid) return;
+
+      const combos = [];
+      const seenCombo = new Set();
+      for (let i = 0; i < LECTURES.length; i++) {
+        const r = LECTURES[i];
+        const key = `${r.stage}||${r.subject}`;
+        if (!seenCombo.has(key)) {
+          seenCombo.add(key);
+          combos.push({ stage: r.stage, subject: r.subject });
+        }
+      }
+
+      let html = ``;
+      for (let c = 0; c < combos.length; c++) {
+        const cb = combos[c];
+        const items = LECTURES.filter(function (r) { return r.stage === cb.stage && r.subject === cb.subject; });
+        const done = items.filter(function (r) { return isWatched(r.serial); }).length;
+        const pct = Math.round((done / items.length) * 100);
+        const isActive = appState.stage === cb.stage && appState.subject === cb.subject;
+
+        html += `<button type="button" class="subj-prog-btn ${isActive ? `is-active` : ``}" onclick="selectHierarchyFilter('${escapeHtml(cb.stage)}', '', '${escapeHtml(cb.subject)}', '')">
+          <div class="subj-prog-top">
+            <span>${escapeHtml(cb.subject)}</span>
+            <span class="mono-num">${pct}%</span>
+          </div>
+          <div class="subj-prog-meta">
+            <span>المرحلة ${escapeHtml(cb.stage)}</span>
+            <span class="mono-num">${done}/${items.length}</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" style="width:${pct}%;"></div>
+          </div>
+        </button>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      const modes = [`table`, `cards`, `lecturers`];
+      for (let i = 0; i < modes.length; i++) {
+        const tab = document.getElementById(`tab-${modes[i]}`);
+        if (tab) tab.setAttribute(`aria-selected`, modes[i] === mode ? `true` : `false`);
+      }
+      const colBar = document.getElementById(`column-toggles-bar`);
+      if (colBar) colBar.hidden = mode !== `table`;
+      persistState();
+      renderView(getFilteredLectures());
+    }
+
+    function toggleColumn(colClass, visible) {
+      appState.hiddenColumns[colClass] = !visible;
+      persistState();
+      renderView(getFilteredLectures());
+    }
+
+    function sortByColumn(colKey) {
+      if (appState.sortBy === colKey) {
+        appState.sortDir = appState.sortDir === `asc` ? `desc` : `asc`;
+      } else {
+        appState.sortBy = colKey;
+        appState.sortDir = `asc`;
+      }
+      renderView(getFilteredLectures());
+    }
+
+    function toggleWatched(serial) {
+      const idx = appState.watchedSerials.indexOf(serial);
+      if (idx === -1) {
+        appState.watchedSerials.push(serial);
+      } else {
+        appState.watchedSerials.splice(idx, 1);
+      }
+      persistState();
+      renderAll();
+    }
+
+    function markVisibleWatched(stateBool) {
+      const visible = getFilteredLectures();
+      for (let i = 0; i < visible.length; i++) {
+        const s = visible[i].serial;
+        const idx = appState.watchedSerials.indexOf(s);
+        if (stateBool && idx === -1) {
+          appState.watchedSerials.push(s);
+        } else if (!stateBool && idx !== -1) {
+          appState.watchedSerials.splice(idx, 1);
+        }
+      }
+      persistState();
+      renderAll();
+      showStatus(`تم تحديث حالة المشاهدة لعدد ${visible.length} محاضرة معروضة.`);
+    }
+
+    function resetProgressInline(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `اضغط مرة أخرى لتأكيد التصفير`;
+        showStatus(`تأكيد مطلوب: اضغط زر إعادة التعيين مرة أخرى لمسح سجل المشاهدة.`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `إعادة تعيين سجل المشاهدة`;
+      appState.watchedSerials = [];
+      persistState();
+      renderAll();
+      showStatus(`تم تصفير سجل المشاهدة بالكامل.`);
+    }
+
+    function copyTextToClipboard(text, callback) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function () {
+          callback(true);
+        }).catch(function () {
+          fallbackCopyText(text, callback);
+        });
+      } else {
+        fallbackCopyText(text, callback);
+      }
+    }
+
+    function fallbackCopyText(text, callback) {
+      try {
+        const ta = document.createElement(`textarea`);
+        ta.value = text;
+        ta.setAttribute(`readonly`, ``);
+        ta.style.position = `fixed`;
+        ta.style.opacity = `0`;
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand(`copy`);
+        document.body.removeChild(ta);
+        callback(Boolean(ok));
+      } catch (e) {
+        callback(false);
+      }
+    }
+
+    function copyLectureLink(serial) {
+      const row = LECTURES.find(function (r) { return r.serial === serial; });
+      if (!row) return;
+      copyTextToClipboard(row.link, function (ok) {
+        if (ok) {
+          showStatus(`تم نسخ رابط المحاضرة #${row.serial} (${row.subject} — درس ${row.lesson}).`);
+        } else {
+          showStatus(`تعذّر النسخ التلقائي؛ افتح نافذة المعاينة لتحديد الرابط يدويًا.`);
+        }
+      });
+    }
+
+    function isColHidden(colClass) {
+      return Boolean(appState.hiddenColumns[colClass]);
+    }
+
+    function sortIndicator(colKey) {
+      if (appState.sortBy !== colKey) return `↕`;
+      return appState.sortDir === `asc` ? `↑` : `↓`;
+    }
+
+    function renderTableView(rows) {
+      if (!rows.length) return renderEmptyState();
+
+      let html = `<div class="table-wrapper"><table class="academic-table"><thead><tr>`;
+      html += `<th>المتابعة</th>`;
+      if (!isColHidden(`col-serial`)) {
+        html += `<th><button type="button" class="sort-btn" onclick="sortByColumn('serial')">المسلسل <span>${sortIndicator(`serial`)}</span></button></th>`;
+      }
+      if (!isColHidden(`col-stage`)) {
+        html += `<th><button type="button" class="sort-btn" onclick="sortByColumn('stage')">المرحلة <span>${sortIndicator(`stage`)}</span></button></th>`;
+      }
+      if (!isColHidden(`col-subject`)) {
+        html += `<th><button type="button" class="sort-btn" onclick="sortByColumn('subject')">المادة <span>${sortIndicator(`subject`)}</span></button></th>`;
+      }
+      if (!isColHidden(`col-lesson`)) {
+        html += `<th><button type="button" class="sort-btn" onclick="sortByColumn('lesson')">رقم الدرس <span>${sortIndicator(`lesson`)}</span></button></th>`;
+      }
+      if (!isColHidden(`col-link`)) {
+        html += `<th>الرابط</th>`;
+      }
+      if (!isColHidden(`col-term`)) {
+        html += `<th><button type="button" class="sort-btn" onclick="sortByColumn('term')">الترم <span>${sortIndicator(`term`)}</span></button></th>`;
+      }
+      if (!isColHidden(`col-lecturer`)) {
+        html += `<th><button type="button" class="sort-btn" onclick="sortByColumn('lecturer')">المحاضر <span>${sortIndicator(`lecturer`)}</span></button></th>`;
+      }
+      html += `<th>الإجراءات</th></tr></thead><tbody>`;
+
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        const watched = isWatched(r.serial);
+        const isDup = DUPLICATE_SERIALS.has(r.serial);
+        html += `<tr class="${watched ? `is-watched` : ``}">
+          <td><input type="checkbox" class="watch-toggle" aria-label="تمت مشاهدة محاضرة رقم ${r.serial}" ${watched ? `checked` : ``} onchange="toggleWatched(${r.serial})"></td>`;
+        if (!isColHidden(`col-serial`)) {
+          html += `<td class="cell-num">${r.serial}${isDup ? `<span class="dup-pill">مكرر</span>` : ``}</td>`;
+        }
+        if (!isColHidden(`col-stage`)) {
+          html += `<td>${escapeHtml(r.stage)}</td>`;
+        }
+        if (!isColHidden(`col-subject`)) {
+          html += `<td><strong>${escapeHtml(r.subject)}</strong></td>`;
+        }
+        if (!isColHidden(`col-lesson`)) {
+          html += `<td class="cell-num">${r.lesson}</td>`;
+        }
+        if (!isColHidden(`col-link`)) {
+          html += `<td class="cell-link" title="${escapeHtml(r.link)}">${escapeHtml(r.link)}</td>`;
+        }
+        if (!isColHidden(`col-term`)) {
+          html += `<td class="cell-num">${r.term}</td>`;
+        }
+        if (!isColHidden(`col-lecturer`)) {
+          html += `<td>${escapeHtml(r.lecturer)}</td>`;
+        }
+        html += `<td>
+          <div class="row-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openLectureModal(${r.serial})">معاينة وتشغيل</button>
+            <button type="button" class="btn btn-sm" onclick="copyLectureLink(${r.serial})">نسخ</button>
+          </div>
+        </td></tr>`;
+      }
+
+      html += `</tbody></table></div>`;
+      return html;
+    }
+
+    function renderCardsView(rows) {
+      if (!rows.length) return renderEmptyState();
+
+      const groups = [];
+      const map = {};
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        const key = `${r.stage}||${r.term}||${r.subject}`;
+        if (!map[key]) {
+          map[key] = { stage: r.stage, term: r.term, subject: r.subject, lecturer: r.lecturer, items: [] };
+          groups.push(map[key]);
+        }
+        map[key].items.push(r);
+      }
+
+      let html = `<div class="groups-stack">`;
+      for (let g = 0; g < groups.length; g++) {
+        const grp = groups[g];
+        const watchedCount = grp.items.filter(function (x) { return isWatched(x.serial); }).length;
+        html += `<section class="subject-group">
+          <div class="subject-group-head">
+            <div>
+              <h3>${escapeHtml(grp.subject)}</h3>
+              <span style="font-size:0.84rem; color:var(--on-surface-variant);">المرحلة ${escapeHtml(grp.stage)} · الترم ${grp.term} · ${escapeHtml(grp.lecturer)}</span>
+            </div>
+            <span class="stamp-tag is-positive mono-num">${watchedCount} / ${grp.items.length} مُشاهد</span>
+          </div>
+          <div class="lesson-card-grid">`;
+
+        for (let j = 0; j < grp.items.length; j++) {
+          const r = grp.items[j];
+          const watched = isWatched(r.serial);
+          const isDup = DUPLICATE_SERIALS.has(r.serial);
+          html += `<article class="lesson-card ${watched ? `is-watched` : ``}">
+            <div class="lesson-card-top">
+              <div>
+                <div class="lesson-num-badge">الدرس ${r.lesson}</div>
+                <span style="font-size:0.78rem; color:var(--on-surface-variant);">مسلسل <span class="mono-num">#${r.serial}</span></span>
+                ${isDup ? `<span class="dup-pill">رابط مكرر</span>` : ``}
+              </div>
+              <label style="display:flex; align-items:center; gap:4px; font-size:0.78rem; cursor:pointer;">
+                <input type="checkbox" class="watch-toggle" ${watched ? `checked` : ``} onchange="toggleWatched(${r.serial})">
+                <span>تمت</span>
+              </label>
+            </div>
+            <div class="lesson-card-meta">
+              <span>المحاضر: ${escapeHtml(r.lecturer)}</span>
+              <span class="mono-num" style="font-size:0.74rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.link)}</span>
+            </div>
+            <div class="lesson-card-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="openLectureModal(${r.serial})">تشغيل ومعاينة</button>
+              <button type="button" class="btn btn-sm" onclick="copyLectureLink(${r.serial})">نسخ الرابط</button>
+            </div>
+          </article>`;
+        }
+        html += `</div></section>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function renderLecturersView(rows) {
+      if (!rows.length) return renderEmptyState();
+
+      const lecturers = getUniqueValues(rows, `lecturer`);
+      let html = `<div class="lecturers-grid">`;
+
+      for (let i = 0; i < lecturers.length; i++) {
+        const name = lecturers[i];
+        const items = rows.filter(function (r) { return r.lecturer === name; });
+        const watchedCount = items.filter(function (r) { return isWatched(r.serial); }).length;
+
+        const subjMap = {};
+        const subjList = [];
+        for (let j = 0; j < items.length; j++) {
+          const r = items[j];
+          const k = `${r.subject} (المرحلة ${r.stage})`;
+          if (!subjMap[k]) {
+            subjMap[k] = 0;
+            subjList.push(k);
+          }
+          subjMap[k] += 1;
+        }
+
+        html += `<article class="lecturer-card">
+          <div>
+            <div class="lecturer-head">
+              <div>
+                <h3>${escapeHtml(name)}</h3>
+                <span style="font-size:0.8rem; color:var(--on-surface-variant);">أُنجز ${watchedCount} من ${items.length} محاضرة</span>
+              </div>
+              <span class="stamp-tag mono-num">${items.length} محاضرة</span>
+            </div>
+            <ul class="lecturer-subjects" style="margin-top: var(--space-sm);">`;
+        for (let s = 0; s < subjList.length; s++) {
+          const sk = subjList[s];
+          html += `<li><span>${escapeHtml(sk)}</span><strong class="mono-num">${subjMap[sk]} درس</strong></li>`;
+        }
+        html += `</ul>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="filterByLecturer('${escapeHtml(name)}')">استعراض محاضرات المحاضر</button>
+          </div>
+        </article>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function filterByLecturer(name) {
+      appState.lecturer = name;
+      syncControlsFromState();
+      setViewMode(`table`);
+      renderAll();
+    }
+
+    function renderEmptyState() {
+      return `<div class="empty-state">
+        <h3>لا توجد محاضرات مطابقة لمعايير البحث الحالية</h3>
+        <p style="margin:0; color:var(--on-surface-variant); max-width:52ch;">
+          لم يعثر الفهرس على نتائج تجمع بين الفلاتر المختارة. يمكنك إعادة ضبط التصفيات لعرض جميع السجلات الـ 214.
+        </p>
+        <button type="button" class="btn btn-primary" onclick="resetAllFilters()">إظهار كافة المحاضرات</button>
+      </div>`;
+    }
+
+    function renderView(rows) {
+      const container = document.getElementById(`view-container`);
+      if (!container) return;
+
+      if (appState.viewMode === `cards`) {
+        container.innerHTML = renderCardsView(rows);
+      } else if (appState.viewMode === `lecturers`) {
+        container.innerHTML = renderLecturersView(rows);
+      } else {
+        container.innerHTML = renderTableView(rows);
+      }
+    }
+
+    function renderAll() {
+      const filtered = getFilteredLectures();
+      renderHierarchyTree();
+      renderProgressAndKPIs(filtered);
+      renderView(filtered);
+    }
+
+    // Modal Functions
+    function openLectureModal(serial) {
+      const row = LECTURES.find(function (r) { return r.serial === serial; });
+      if (!row) return;
+      appState.modalSerial = serial;
+
+      const modal = document.getElementById(`lecture-modal`);
+      const titleEl = document.getElementById(`modal-title`);
+      const serialTag = document.getElementById(`modal-serial-tag`);
+      const metaGrid = document.getElementById(`modal-meta-grid`);
+      const urlInput = document.getElementById(`modal-url-input`);
+      const frame = document.getElementById(`yt-player-frame`);
+      const dupNotice = document.getElementById(`modal-dup-notice`);
+      const copyStatus = document.getElementById(`modal-copy-status`);
+      const watchBtn = document.getElementById(`modal-watch-btn`);
+
+      if (titleEl) titleEl.textContent = `${row.subject} — الدرس رقم ${row.lesson}`;
+      if (serialTag) serialTag.textContent = `مسلسل #${row.serial}`;
+      if (copyStatus) copyStatus.textContent = ``;
+      if (urlInput) urlInput.value = row.link;
+
+      const vid = extractYoutubeId(row.link);
+      if (frame) {
+        frame.src = vid ? `https://www.youtube.com/embed/${vid}` : ``;
+      }
+
+      if (metaGrid) {
+        metaGrid.innerHTML = `
+          <div class="modal-meta-item"><span>المرحلة</span><strong>${escapeHtml(row.stage)}</strong></div>
+          <div class="modal-meta-item"><span>الترم</span><strong class="mono-num">${row.term}</strong></div>
+          <div class="modal-meta-item"><span>المادة</span><strong>${escapeHtml(row.subject)}</strong></div>
+          <div class="modal-meta-item"><span>رقم الدرس</span><strong class="mono-num">${row.lesson}</strong></div>
+          <div class="modal-meta-item"><span>المحاضر</span><strong>${escapeHtml(row.lecturer)}</strong></div>
+        `;
+      }
+
+      if (dupNotice) {
+        if (DUPLICATE_SERIALS.has(row.serial)) {
+          dupNotice.hidden = false;
+          dupNotice.textContent = `تنبيه فهرس: هذا الرابط مطابق لمحاضرة أخرى في المصدر الأصلي (انظر لوحة تنبيهات الفهرس).`;
+        } else {
+          dupNotice.hidden = true;
+        }
+      }
+
+      if (watchBtn) {
+        watchBtn.textContent = isWatched(row.serial) ? `إلغاء علامة المشاهدة ✓` : `تحديد كمُشاهد`;
+      }
+
+      const filtered = getFilteredLectures();
+      const idx = filtered.findIndex(function (x) { return x.serial === serial; });
+      const prevBtn = document.getElementById(`modal-prev-btn`);
+      const nextBtn = document.getElementById(`modal-next-btn`);
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx === -1 || idx >= filtered.length - 1;
+
+      if (modal) modal.hidden = false;
+    }
+
+    function closeLectureModal() {
+      const modal = document.getElementById(`lecture-modal`);
+      const frame = document.getElementById(`yt-player-frame`);
+      if (frame) frame.src = ``;
+      if (modal) modal.hidden = true;
+      appState.modalSerial = null;
+    }
+
+    function stepModalLecture(delta) {
+      if (appState.modalSerial === null) return;
+      const filtered = getFilteredLectures();
+      const idx = filtered.findIndex(function (x) { return x.serial === appState.modalSerial; });
+      if (idx === -1) return;
+      const target = filtered[idx + delta];
+      if (target) openLectureModal(target.serial);
+    }
+
+    function toggleModalWatched() {
+      if (appState.modalSerial === null) return;
+      toggleWatched(appState.modalSerial);
+      const watchBtn = document.getElementById(`modal-watch-btn`);
+      if (watchBtn) {
+        watchBtn.textContent = isWatched(appState.modalSerial) ? `إلغاء علامة المشاهدة ✓` : `تحديد كمُشاهد`;
+      }
+    }
+
+    function copyModalUrl() {
+      const urlInput = document.getElementById(`modal-url-input`);
+      const statusEl = document.getElementById(`modal-copy-status`);
+      if (!urlInput) return;
+      copyTextToClipboard(urlInput.value, function (ok) {
+        if (statusEl) {
+          statusEl.textContent = ok ? `تم النسخ بنجاح ✓` : `حدّد الرابط واضغط نسخ`;
+        }
+      });
+    }
+
+    // Export CSV (UTF-8 BOM) & JSON
+    function triggerDownload(content, mimeType, filename) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: mimeType === `application/json` ? `text/plain` : mimeType,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        return;
+      }
+      const blob = new Blob([content], { type: mimeType + `;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement(`a`);
+      link.setAttribute(`href`, url);
+      link.setAttribute(`download`, filename);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function csvCell(val) {
+      const s = String(val).replace(/"/g, `""`);
+      return `"${s}"`;
+    }
+
+    function exportFilteredCSV() {
+      const rows = getFilteredLectures();
+      const header = [`المسلسل`, `المرحلة`, `المادة`, `رقم الدرس`, `الرابط`, `الترم`, `المحاضر`, `تمت المشاهدة`];
+      const lines = [header.map(csvCell).join(`,`)];
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        lines.push([
+          r.serial,
+          r.stage,
+          r.subject,
+          r.lesson,
+          r.link,
+          r.term,
+          r.lecturer,
+          isWatched(r.serial) ? `نعم` : `لا`
+        ].map(csvCell).join(`,`));
+      }
+      const csvString = `\uFEFF` + lines.join(`\r\n`);
+      triggerDownload(csvString, `text/csv`, `nasaq_academy_filtered_${rows.length}.csv`);
+      showStatus(`تم تصدير ${rows.length} محاضرة بصيغة CSV (UTF-8 BOM).`);
+    }
+
+    function exportFilteredJSON() {
+      const rows = getFilteredLectures().map(function (r) {
+        return {
+          المسلسل: r.serial,
+          المرحلة: r.stage,
+          المادة: r.subject,
+          رقم_الدرس: r.lesson,
+          الرابط: r.link,
+          الترم: r.term,
+          المحاضر: r.lecturer,
+          تمت_المشاهدة: isWatched(r.serial)
+        };
+      });
+      const jsonString = JSON.stringify(rows, null, 2);
+      triggerDownload(jsonString, `application/json`, `nasaq_academy_filtered_${rows.length}.json`);
+      showStatus(`تم تصدير ${rows.length} محاضرة بصيغة JSON.`);
+    }
+
+    // Initialization
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.watchedSerials)) {
+              appState.watchedSerials = saved.watchedSerials.filter(function (n) { return typeof n === `number`; });
+            }
+            if (saved.theme === `dark` || saved.theme === `light`) {
+              applyTheme(saved.theme);
+            }
+            if (saved.viewMode === `table` || saved.viewMode === `cards` || saved.viewMode === `lecturers`) {
+              appState.viewMode = saved.viewMode;
+            }
+            if (saved.hiddenColumns && typeof saved.hiddenColumns === `object`) {
+              appState.hiddenColumns = saved.hiddenColumns;
+            }
+          }
+        }
+      } catch (e) {
+        // Ignore state load failures in standalone preview
+      }
+
+      populateFilterDropdowns();
+      syncControlsFromState();
+      const colChecks = document.querySelectorAll(`#column-toggles-bar input[data-col]`);
+      for (let i = 0; i < colChecks.length; i++) {
+        const colKey = colChecks[i].getAttribute(`data-col`);
+        if (colKey) colChecks[i].checked = !isColHidden(colKey);
+      }
+      setViewMode(appState.viewMode);
+      renderAll();
+
+      // Close modal on backdrop click or Escape key
+      const modal = document.getElementById(`lecture-modal`);
+      if (modal) {
+        modal.addEventListener(`click`, function (ev) {
+          if (ev.target === modal) closeLectureModal();
+        });
+      }
+      document.addEventListener(`keydown`, function (ev) {
+        if (ev.key === `Escape`) closeLectureModal();
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
